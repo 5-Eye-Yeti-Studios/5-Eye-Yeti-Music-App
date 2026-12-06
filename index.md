@@ -1,0 +1,6 @@
+# 5 Eye Yeti
+
+A music sketch pad for your phone, by 5iY studios.
+
+- [Privacy policy](privacy-policy.md)
+- [Support](support.md)
