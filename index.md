@@ -1,4 +1,4 @@
-# 5 Eye Yeti
+# Leshy Groove Studio
 
 A music sketch pad for your phone, by 5iY studios.
 
