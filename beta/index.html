@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Leshy Groove Studio</title>
+<meta property="og:title" content="Test Leshy Groove Studio (Android beta)">
+<meta property="og:description" content="Help test a new songwriting app for Android. Free and fully unlocked during the beta.">
+<style>
+  body{margin:0;background:#12261b;color:#f3efe3;font:17px/1.5 system-ui,-apple-system,Roboto,sans-serif}
+  .wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+  h1{color:#ffd666;font-size:26px;margin:0 0 6px}
+  p{margin:8px 0}
+  .step{background:#1d3a2a;border-radius:14px;padding:16px;margin:16px 0}
+  .step b{color:#ffd666}
+  a.btn{display:block;text-align:center;background:#ffd666;color:#1b1b1b;font-weight:700;text-decoration:none;border-radius:10px;padding:14px;margin-top:10px}
+  a.chrome{background:#4caf50;color:#fff}
+  .note{font-size:14px;color:#b9c7bd}
+  .hide{display:none}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Test Leshy Groove Studio</h1>
+<p>A songwriting app for Android: synths, a chord harp, beats, clips and recording. Free and fully unlocked during the beta. Thank you for helping!</p>
+
+<div id="inapp" class="step hide">
+  <b>First, open this page in Chrome.</b>
+  <p>You're inside another app's browser, which isn't signed in to Google, so the next steps won't work here.</p>
+  <a class="btn chrome" id="openChrome" href="#">Open in Chrome</a>
+  <p class="note">If nothing happens: tap ⋮ (top right) and choose "Open in Chrome" or "Open in browser".</p>
+</div>
+
+<div id="ios" class="step hide">
+  <b>Android only for now.</b>
+  <p>The beta runs on Android phones and tablets. Thanks for your interest!</p>
+</div>
+
+<div id="steps">
+  <div class="step"><b>1. Join the tester group</b>
+    <p>Tap the button, then tap <b>Join group</b> on the page that opens.</p>
+    <a class="btn" href="https://groups.google.com/g/leshy-groove-studio-testers" target="_blank" rel="noopener">Join the group</a></div>
+  <div class="step"><b>2. Become a tester</b>
+    <p>Come back here and tap <b>Become a tester</b> on Google Play's page.</p>
+    <a class="btn" href="https://play.google.com/apps/testing/com.FiveEyeYetiStudios.Leshy_groove_studio" target="_blank" rel="noopener">Become a tester</a></div>
+  <div class="step"><b>3. Install the app</b>
+    <p>If it says "not found", wait a few minutes after step 2 and try again.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.FiveEyeYetiStudios.Leshy_groove_studio" target="_blank" rel="noopener">Install from Google Play</a></div>
+  <p class="note">Use the same Google account your phone's Play Store uses. Please keep the app installed for 14 days. Feedback: ☰ Menu › Report a problem… in the app, or <a style="color:#ffd666" href="mailto:5iyetistudios@gmail.com">5iyetistudios@gmail.com</a>.</p>
+</div>
+</div>
+<script>
+(function(){
+  var ua = navigator.userAgent || "";
+  var android = /Android/i.test(ua);
+  var inApp = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|Messenger|Line\/|Twitter|Snapchat|TikTok|musical_ly|; wv\)/i.test(ua);
+  var here = location.host + location.pathname;
+  var intent = "intent://" + here + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(location.href) + ";end";
+  if (/iPhone|iPad|iPod/i.test(ua)) document.getElementById("ios").classList.remove("hide");
+  if (android && inApp) {
+    document.getElementById("inapp").classList.remove("hide");
+    document.getElementById("openChrome").href = intent;
+    // try to jump to Chrome straight away; the button stays as a fallback
+    setTimeout(function(){ location.href = intent; }, 300);
+  }
+})();
+</script>
+</body>
+</html>
